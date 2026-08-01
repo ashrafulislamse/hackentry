@@ -1,0 +1,57 @@
+{
+  "name": "hackathon-hunter",
+  "steps": [
+    {
+      "type": "task",
+      "name": "search-platforms",
+      "prompt": "Search Devpost, MLH, lablab.ai, and DoraHacks for hackathons matching: AI-focused, open internationally, deadline within 30 days. List up to 10 results."
+    },
+    {
+      "type": "task",
+      "name": "evaluate-eligibility",
+      "prompt": "For each hackathon, read the rules page. Keep events that are open internationally, allow individuals or small teams, and need no company sponsorship. Skip everything else with a one-line reason."
+    },
+    {
+      "type": "loop",
+      "name": "apply-to-each",
+      "over": "{{eligible_hackathons}}",
+      "steps": [
+        {
+          "type": "task",
+          "name": "open-registration",
+          "prompt": "Navigate to the registration page for {{current.name}} and start the sign-up flow."
+        },
+        {
+          "type": "task",
+          "name": "fill-form",
+          "prompt": "Fill the registration form from the user profile (name, email, experience, skills). Upload resume.pdf wherever a CV is required. Handle multi-page forms."
+        },
+        {
+          "type": "if",
+          "condition": "{{page.has_captcha}}",
+          "then": [
+            {
+              "type": "human_approval",
+              "name": "captcha-handoff",
+              "message": "CAPTCHA detected. Pausing for human verification, then resuming."
+            }
+          ]
+        },
+        {
+          "type": "task",
+          "name": "submit",
+          "prompt": "Submit the registration and confirm success — look for a confirmation message or email."
+        },
+        {
+          "type": "assert",
+          "condition": "{{page.contains('confirmed') || page.contains('registered') || page.contains('success')}}"
+        }
+      ]
+    },
+    {
+      "type": "task",
+      "name": "generate-report",
+      "prompt": "Compile a summary: applications submitted (with URLs), events skipped (with reasons), estimated time saved. Create calendar reminders for deadlines."
+    }
+  ]
+}

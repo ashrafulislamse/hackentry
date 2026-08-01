@@ -19,6 +19,11 @@
 
 # production
 /build
+/dist
+
+# wrangler / local cloudflare
+/.wrangler
+/.data
 
 # misc
 .DS_Store
@@ -29,6 +34,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
+dev-server*.log
+dev.log
+dev.cmd
 
 # env files (can opt-in for committing if needed)
 .env*
@@ -39,3 +48,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local dev artifacts
+/screenshots
+test-screenshot.*
