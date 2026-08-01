@@ -1,4 +1,4 @@
-import { getRun, getRunLatestScreenshot } from "../../../../src/lib/coasty";
+import { getRun, getRunLatestScreenshot, getRunScreenshot } from "../../../../src/lib/coasty";
 
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -22,7 +22,11 @@ export const onRequestGet = async (context: {
     const run = await getRun(runId);
     if (!run) return jsonResponse({ error: "run not found" }, 404);
 
-    const screenshot = await getRunLatestScreenshot(runId);
+    const url = new URL(context.request.url);
+    const indexParam = url.searchParams.get("index");
+    const screenshot = indexParam
+      ? await getRunScreenshot(runId, parseInt(indexParam, 10))
+      : await getRunLatestScreenshot(runId);
     if (!screenshot) return jsonResponse({ error: "no screenshot available yet" }, 404);
 
     return jsonResponse({

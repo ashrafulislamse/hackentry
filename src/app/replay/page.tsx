@@ -4,6 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Pause, Play } from "lucide-react";
+
+async function fetchScreenshot(runId: string, index?: number | null): Promise<string | null> {
+  const qs = index != null ? `?index=${index}` : "";
+  const res = await fetch(`/api/coasty/screenshot/${runId}${qs}`);
+  if (!res.ok) return null;
+  const data = await res.json();
+  return data.src ?? null;
+}
 import { RealBrowserPane } from "@/components/real-browser-pane";
 import { RealTimeline } from "@/components/real-timeline";
 import { SplitPane } from "@/components/split-pane";
@@ -26,6 +34,7 @@ export default function Replay() {
   const [head, setHead] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
+  const [screenshotUrl, setScreenshotUrl] = useState<string | null>(null);
 
   useEffect(() => {
     setResult(loadResult());
@@ -50,6 +59,21 @@ export default function Replay() {
     const t = setTimeout(() => setHead((h) => h + 1), 1500 / speed);
     return () => clearTimeout(t);
   }, [playing, head, speed, result]);
+
+  // Load the screenshot for the current replay step.
+  // Each timeline entry stores the screenshotIndex the agent saw at that step.
+  useEffect(() => {
+    if (!result) return;
+    const entry = result.timeline[Math.min(head, result.timeline.length - 1)];
+    if (!entry) return;
+    let cancelled = false;
+    fetchScreenshot(result.runId, entry.screenshotIndex).then((src) => {
+      if (!cancelled) setScreenshotUrl(src);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [result, head]);
 
   if (result === null) {
     return (
@@ -137,6 +161,7 @@ export default function Replay() {
           left={
             <RealBrowserPane
               runId={result.runId}
+              screenshotUrl={screenshotUrl}
               action={currentItem?.label ?? "—"}
               live={false}
               paused={false}

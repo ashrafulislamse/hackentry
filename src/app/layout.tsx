@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   title: "Relayo — Delegate your digital work",
   description:
     "Relayo hires AI employees that do real computer work — searching, reading, filling, filing. Built on Coasty.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({

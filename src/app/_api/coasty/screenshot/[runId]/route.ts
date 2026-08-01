@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { getRun, getRunLatestScreenshot } from "@/lib/coasty";
+import { getRun, getRunLatestScreenshot, getRunScreenshot } from "@/lib/coasty";
 
 /* GET /api/coasty/screenshot/[runId]
    Returns the latest screenshot as a base64 image (JPEG).
    The browser pane loads this as <img src="..."> and refreshes it. */
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ runId: string }> },
 ) {
   const { runId } = await params;
@@ -15,8 +15,11 @@ export async function GET(
     return NextResponse.json({ error: "run not found" }, { status: 404 });
   }
 
-  // Fetch the latest screenshot regardless of step index
-  const screenshot = await getRunLatestScreenshot(runId);
+  const url = new URL(req.url);
+  const indexParam = url.searchParams.get("index");
+  const screenshot = indexParam
+    ? await getRunScreenshot(runId, parseInt(indexParam, 10))
+    : await getRunLatestScreenshot(runId);
 
   if (!screenshot) {
     return NextResponse.json(
