@@ -1,19 +1,80 @@
-# Relayo — Hackathon Hunter
+<p align="center">
+  <img src="public/relayo-logo.svg" alt="Relayo logo" width="100" />
+</p>
 
-> An AI employee that discovers and applies to hackathons for you.  
-> Built for the [Coasty](https://coasty.ai) Computer-Use Workflow Challenge.
+<h1 align="center">Relayo — Hackathon Hunter</h1>
 
-[Live Demo](https://1e500aa3.relayo-d7r.pages.dev) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Deploy](#deploy)
+<p align="center">
+  <strong>An AI employee that discovers and applies to hackathons for you.</strong><br>
+  Built for the <a href="https://coasty.ai">Coasty Computer-Use Workflow Challenge</a>.
+</p>
+
+<p align="center">
+  <a href="https://relayo-d7r.pages.dev">
+    <img src="https://img.shields.io/badge/🔗_Live_Demo-View%20Site-C9A961?style=for-the-badge&logo=vercel" alt="Live Demo" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-C9A961?style=for-the-badge" alt="License" />
+  </a>
+  <a href="https://nextjs.org">
+    <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js" alt="Next.js" />
+  </a>
+  <a href="https://coasty.ai">
+    <img src="https://img.shields.io/badge/Coasty-Challenge-C9A961?style=for-the-badge" alt="Coasty Challenge" />
+  </a>
+</p>
 
 ---
 
-## What it does
+## Table of Contents
 
-Relayo spins up a real Linux desktop VM via the Coasty API, launches a browser, and sends an autonomous agent to hunt AI hackathons on Devpost.
+- [What is Relayo?](#what-is-relayo)
+- [Live Demo](#live-demo)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Tech Stack](#tech-stack)
+- [Run locally](#run-locally)
+- [Deploy](#deploy)
+- [Environment Variables](#environment-variables)
+- [Safety & Privacy](#safety--privacy)
+- [Coasty Challenge](#coasty-challenge)
+- [License](#license)
 
-- **Discover mode** — browses Devpost, reads eligibility, and reports the best matches.
-- **Apply mode** — logs in, fills registration forms, and stops for human approval before any final submit.
-- **Live mission control** — watch the real browser screenshot and agent reasoning stream in real time.
+---
+
+## What is Relayo?
+
+Relayo is an **AI employee** that operates a real Linux desktop in the cloud, opens a browser, and hunts hackathons on Devpost end-to-end.
+
+It can run in two modes:
+
+- **🔍 Discover** — Browse Devpost, read eligibility, prize, and deadline info, and report the best AI hackathons for you.
+- **✅ Apply** — Log in, fill registration forms, upload your resume, and pause for human approval before every CAPTCHA or final submit.
+
+You get a live mission-control view: the real VM screenshot and the agent's reasoning stream in real time.
+
+---
+
+## Live Demo
+
+**[https://relayo-d7r.pages.dev](https://relayo-d7r.pages.dev)**
+
+Open the demo, click **Deploy Hackathon Hunter**, and watch the agent navigate Devpost inside a real Coasty VM.
+
+---
+
+## Features
+
+| Feature | Description |
+|---------|-------------|
+| 🖥️ **Real Browser VM** | Provisions a Coasty Linux desktop and controls a real Firefox browser. |
+| 🔍 **Smart Discovery** | Reads hackathon listings, eligibility, prizes, and deadlines. |
+| 🤖 **Autonomous Apply** | Logs in, fills forms, uploads resumes, and stops only for human approval. |
+| ⚡ **Live Stream** | Real-time screenshot + reasoning timeline while the agent works. |
+| 🛡️ **Human-in-the-Loop** | Pauses before CAPTCHAs, payments, and final submissions. |
+| 🔒 **Privacy First** | Credentials are never stored or shown in the live stream. |
+
+---
 
 ## How it works
 
@@ -26,25 +87,45 @@ graph LR
   UI -->|resume| Human[Human approval overlay]
 ```
 
-- **Frontend:** Next.js 16 + Tailwind CSS 4 + Framer Motion
-- **API:** Cloudflare Pages Functions + D1 + R2
-- **Agent runtime:** Coasty Computer-Use API (real browser on a real desktop)
+1. The user picks a mode and clicks **Deploy**.
+2. A Cloudflare Pages Function provisions a Coasty Linux desktop VM.
+3. The agent receives a task prompt and starts controlling the browser.
+4. The UI polls the status endpoint every few seconds for the latest screenshot and reasoning.
+5. In **Apply** mode, the agent pauses when it needs human approval.
+
+---
+
+## Tech Stack
+
+- **Frontend:** [Next.js 16](https://nextjs.org) + [Tailwind CSS 4](https://tailwindcss.com) + [Framer Motion](https://www.framer.com/motion/)
+- **Backend:** [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/)
+- **Database:** [Cloudflare D1](https://developers.cloudflare.com/d1/)
+- **Storage:** [Cloudflare R2](https://developers.cloudflare.com/r2/) (resume uploads in Apply mode)
+- **Agent Runtime:** [Coasty Computer-Use API](https://coasty.ai)
+
+---
 
 ## Run locally
 
 ```bash
+# Clone the repo
+git clone https://github.com/ashrafulislamse/relayo.git
+cd relayo
+
+# Install dependencies
 npm install
+
+# Add your Coasty API key
+cp .env.example .env.local
+# Edit .env.local and set COASTY_API_KEY
+
+# Start the dev server
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000).
 
-For the live VM features you need a Coasty API key:
-
-```bash
-cp .env.example .env.local
-# then add your COASTY_API_KEY to .env.local
-```
+---
 
 ## Deploy
 
@@ -59,25 +140,40 @@ Required Cloudflare resources:
 - D1 database bound as `DB`
 - R2 bucket bound as `RESUMES` (only needed for resume uploads in Apply mode)
 
-## Environment variables
+Set your Coasty API key as a Pages secret:
 
-| Variable | Purpose |
-|----------|---------|
-| `COASTY_API_KEY` | Your Coasty API key (server-side secret) |
+```bash
+npx wrangler pages secret put COASTY_API_KEY
+```
+
+---
+
+## Environment Variables
+
+| Variable | Required | Purpose |
+|----------|----------|---------|
+| `COASTY_API_KEY` | Yes | Your Coasty API key (server-side only) |
 
 Use `npx wrangler pages secret put COASTY_API_KEY` in production.
 
-## Safety & privacy
+---
 
-- Devpost credentials are only sent to the Coasty VM task prompt; they are never logged, stored, or shown in the UI timeline.
-- The live stream redacts emails and passwords from reasoning before it reaches the browser.
-- Apply mode pauses before every CAPTCHA and final submission so a human stays in control.
+## Safety & Privacy
+
+- **Credentials are never stored.** Devpost email and password are sent only to the Coasty VM task prompt.
+- **Live stream is redacted.** Passwords and emails are stripped from the reasoning timeline before it reaches the browser.
+- **Human approval required.** Apply mode pauses before every CAPTCHA and final submission.
+
+---
 
 ## Coasty Challenge
 
-Submitted for the Coasty Computer-Use Workflow Challenge.  
-Post your project and tag [@coastyai](https://x.com/coastyai).
+Submitted for the **Coasty Computer-Use Workflow Challenge**.
+
+Post your project and tag **[@coastyai](https://x.com/coastyai)**.
+
+---
 
 ## License
 
-MIT
+[MIT](LICENSE) © Asharful
