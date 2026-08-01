@@ -22,6 +22,9 @@
   <a href="https://coasty.ai">
     <img src="https://img.shields.io/badge/Coasty-Challenge-C9A961?style=for-the-badge" alt="Coasty Challenge" />
   </a>
+  <a href="https://coasty.ai/docs">
+    <img src="https://img.shields.io/badge/Coasty-Docs-C9A961?style=for-the-badge" alt="Coasty Docs" />
+  </a>
 </p>
 
 ---
@@ -33,11 +36,14 @@
 - [Features](#features)
 - [How it works](#how-it-works)
 - [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
 - [Run locally](#run-locally)
 - [Deploy](#deploy)
+- [Contributing](#contributing)
 - [Environment Variables](#environment-variables)
 - [Safety & Privacy](#safety--privacy)
 - [Coasty Challenge](#coasty-challenge)
+- [Resources](#resources)
 - [License](#license)
 
 ---
@@ -101,7 +107,24 @@ graph LR
 - **Backend:** [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/)
 - **Database:** [Cloudflare D1](https://developers.cloudflare.com/d1/)
 - **Storage:** [Cloudflare R2](https://developers.cloudflare.com/r2/) (resume uploads in Apply mode)
-- **Agent Runtime:** [Coasty Computer-Use API](https://coasty.ai)
+- **Agent Runtime:** [Coasty Computer-Use API](https://coasty.ai/docs)
+
+---
+
+## Project Structure
+
+```text
+relayo/
+├── functions/          # Cloudflare Pages Functions API
+├── public/             # Static assets (logo, favicon)
+├── src/
+│   ├── app/            # Next.js pages
+│   ├── components/     # UI components
+│   └── lib/            # API clients, stores, utilities
+├── .env.example        # Example environment variables
+├── LICENSE             # MIT License
+└── README.md           # This file
+```
 
 ---
 
@@ -171,6 +194,25 @@ Use `npx wrangler pages secret put COASTY_API_KEY` in production.
 Submitted for the **Coasty Computer-Use Workflow Challenge**.
 
 Post your project and tag **[@coastyai](https://x.com/coastyai)**.
+
+---
+
+## Contributing
+
+Contributions are welcome! Please:
+
+1. Fork the repo and create a branch.
+2. Run `npm run lint` and `npm run build` before opening a PR.
+3. Keep changes focused on one thing at a time.
+
+---
+
+## Resources
+
+- [Coasty Documentation](https://coasty.ai/docs)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/)
+- [Coasty Challenge](https://coasty.ai)
 
 ---
 
