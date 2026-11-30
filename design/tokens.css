@@ -1,0 +1,82 @@
+/* HackEntry design tokens — "Warm Mission Control"
+   Paste into globals.css / tailwind theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  /* Surfaces */
+  --canvas: #0C0B09;
+  --surface-1: #14120F;
+  --surface-2: #1B1815;
+  --surface-3: #242019;
+
+  /* Text */
+  --text-1: #EDE9E0;
+  --text-2: #A6A095;
+  --text-3: #807A70;
+
+  /* Accent + semantics */
+  --accent: #C9A961;
+  --on-accent: #171207;
+  --accent-dim: rgba(201, 169, 97, 0.12);
+  --success: #7EC792;
+  --warning: #E0884E;   /* ember, not yellow */
+  --error: #E4625F;
+  --info: #7FA8D6;
+
+  /* Hairlines */
+  --hairline: rgba(237, 233, 224, 0.05);
+  --hairline-strong: rgba(237, 233, 224, 0.08);
+  --hairline-focus: rgba(237, 233, 224, 0.14);
+
+  /* Radii */
+  --r-input: 6px;
+  --r-btn: 10px;
+  --r-card: 12px;
+  --r-panel: 16px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-hover: 120ms;
+  --t-reveal: 220ms;
+  --t-overlay: 300ms;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', serif;
+  --font-ui: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Ambient canvas: dot grid, faded at edges */
+body {
+  background: var(--canvas);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  background-image: radial-gradient(rgba(237, 233, 224, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Running pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+.dot-live { animation: pulse-dot 2.4s ease-in-out infinite; }
+
+/* Button press (Linear's move) */
+.btn:active { transform: scale(0.97); transition: transform 100ms ease-out; }
+
+/* Stats counters */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Machine's inner voice */
+.reasoning {
+  font-family: var(--font-mono);
+  font-style: italic;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
