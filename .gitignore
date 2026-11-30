@@ -10,6 +10,11 @@
 !.yarn/releases
 !.yarn/versions
 
+# python
+__pycache__/
+*.pyc
+.venv/
+
 # testing
 /coverage
 
@@ -39,8 +44,9 @@ dev-server*.log
 dev.log
 dev.cmd
 
-# env files (can opt-in for committing if needed)
+# env files and secrets — never commit
 .env*
+.dev.vars
 
 # vercel
 .vercel
