@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "relayo",
+  "pages_build_output_dir": "dist",
+  "compatibility_date": "2025-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "relayo-db",
+      "database_id": "8488216f-da58-4421-a2f2-ad6aaeef0fb8"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "RESUMES", "bucket_name": "relayo-resumes" }
+  ],
+}

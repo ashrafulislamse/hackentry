@@ -1,0 +1,4 @@
+fastapi
+uvicorn[standard]
+browser-use==0.13.14
+litellm
