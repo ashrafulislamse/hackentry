@@ -176,7 +176,7 @@ export function RealTimeline({
         <span className="font-mono text-[10px] text-ink-3">
           {items.length > 0
             ? `${items.length} steps streamed · live`
-            : "connecting to coasty vm…"}
+            : "connecting to runner…"}
         </span>
       </div>
     </div>

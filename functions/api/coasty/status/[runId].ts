@@ -5,6 +5,7 @@ import {
   getRunLatestMeaningfulScreenshot,
   redactCredentials,
 } from "../../../../src/lib/coasty";
+import { runnerScreenshot, runnerStatus, runnerUrl } from "../../../../src/lib/runner";
 
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -63,7 +64,7 @@ function syntheticCurrentAction(status: string, mode: string, stepsCompleted: nu
 
 export const onRequestGet = async (context: {
   request: Request;
-  env: { COASTY_API_KEY?: string };
+  env: { COASTY_API_KEY?: string; RUNNER_KEY?: string };
   params: { runId: string };
 }) => {
   if (context.env.COASTY_API_KEY) {
@@ -71,6 +72,34 @@ export const onRequestGet = async (context: {
   }
 
   const { runId } = context.params;
+
+  // Runner-backed run (self-hosted browser-use on the VPS)
+  const runnerKey = context.env.RUNNER_KEY;
+  if (runnerUrl() && runId.startsWith("runner:")) {
+    const id = runId.slice("runner:".length);
+    const s = await runnerStatus(runnerKey, id);
+    if (!s) return jsonResponse({ error: "run not found" }, 404);
+    // "stopped" isn't in the UI's terminal-status list — surface it as "cancelled"
+    // so the client stops polling. Screenshot rides along in the status response
+    // (same shape the Coasty branch returns), so the live-view panel updates.
+    let screenshot: { src: string; index: number } | null = null;
+    try {
+      screenshot = await runnerScreenshot(runnerKey, id);
+    } catch {
+      screenshot = null;
+    }
+    return jsonResponse({
+      status: s.status === "stopped" ? "cancelled" : s.status,
+      mode: s.mode,
+      stepsCompleted: s.stepsCompleted,
+      timeline: s.timeline,
+      awaitingHuman: s.awaitingHuman,
+      awaitingHumanReason: s.awaitingHumanReason,
+      result: s.result,
+      error: s.error,
+      screenshot,
+    });
+  }
 
   try {
     const run = await getRun(runId);

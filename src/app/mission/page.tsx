@@ -64,7 +64,7 @@ export default function MissionBrief() {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col px-6 py-10 sm:px-8">
       <Link href="/" className="w-fit font-mono text-[11px] text-ink-3 transition-colors hover:text-ink-2">
-        ← relayo
+        ← hackentry
       </Link>
 
       <p className="micro-label mt-8">mission brief</p>
@@ -145,7 +145,7 @@ export default function MissionBrief() {
               </p>
               <p className="mt-1.5 text-[12px] leading-5 text-ink-3">
                 The agent logs into your Devpost account to register for hackathons.
-                Credentials are sent to the Coasty VM and never stored on our servers.
+                Credentials go straight to your self-hosted runner and are never stored on our servers.
               </p>
 
               <div className="mt-4 space-y-3">

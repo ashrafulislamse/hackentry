@@ -55,8 +55,8 @@ export default function Landing() {
       {/* Top bar */}
       <div className="flex items-center justify-between border-b border-line px-5 py-3 sm:px-10">
         <Link href="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
-          <img src="/relayo-logo.svg" alt="Relayo" className="size-6" />
-          <span className="font-display text-[16px] font-semibold tracking-tight">Relayo</span>
+          <img src="/hackentry-logo.svg" alt="HackEntry" className="size-6" />
+          <span className="font-display text-[16px] font-semibold tracking-tight">HackEntry</span>
         </Link>
         <span className="hidden items-center gap-2 font-mono text-[11px] text-ink-2 sm:flex">
           <span className="size-1.5 rounded-full bg-success animate-pulse-dot" />
@@ -75,7 +75,7 @@ export default function Landing() {
               className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-1 px-3 py-1.5 font-mono text-[10px] text-ink-3"
             >
               <Sparkles className="size-3 text-ink-1" />
-              built for the Coasty Computer-Use Workflow Challenge
+              self-hosted AI employee · hackathon hunter
             </motion.div>
 
             <motion.h1
@@ -94,7 +94,7 @@ export default function Landing() {
               transition={{ duration: 0.6, delay: 0.16, ease }}
               className="mx-auto mt-5 max-w-xl text-[15px] leading-7 text-ink-2 sm:text-base sm:leading-8"
             >
-              Relayo hires AI employees that do real computer work — searching, reading eligibility,
+              HackEntry hires AI employees that do real computer work — searching, reading eligibility,
               filling forms, and filing confirmations. You brief them. They work. They only ask when they
               must.
             </motion.p>
@@ -149,14 +149,14 @@ export default function Landing() {
                 <span className="size-2.5 rounded-full bg-warn/80" />
                 <span className="size-2.5 rounded-full bg-success/80" />
               </div>
-              <span className="font-mono text-[10px] text-ink-3">coasty vm · live browser</span>
+              <span className="font-mono text-[10px] text-ink-3">runner · live browser</span>
             </div>
             <div className="grid gap-4 rounded-b-[14px] p-4 sm:grid-cols-[1.4fr_1fr] sm:p-5">
               <div className="aspect-[16/10] overflow-hidden rounded-card border border-line bg-canvas">
                 <div className="flex h-full items-center justify-center">
                   <div className="text-center">
                     <Globe className="mx-auto size-8 text-ink-3" />
-                    <p className="mt-2 font-mono text-[10px] text-ink-3">VM screenshot appears here</p>
+                    <p className="mt-2 font-mono text-[10px] text-ink-3">Agent screenshot appears here</p>
                   </div>
                 </div>
               </div>
@@ -259,10 +259,10 @@ export default function Landing() {
       <div className="border-t border-line px-5 py-5 sm:px-10">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 sm:flex-row">
           <span className="font-mono text-[11px] text-ink-3">
-            Built by Asharful · Coasty Challenge 2026
+            Built by Asharful
           </span>
           <a
-            href="https://github.com/ashrafulislamse/relayo"
+            href="https://github.com/ashrafulislamse/hackentry"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-input border border-line bg-surface-1 px-3 py-1.5 font-mono text-[11px] text-ink-2 transition-colors hover:border-line-strong hover:text-ink-1"
@@ -270,7 +270,7 @@ export default function Landing() {
             <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor" aria-hidden="true">
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.43-4.04-1.43-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z" />
             </svg>
-            ashrafulislamse/relayo
+            ashrafulislamse/hackentry
           </a>
         </div>
       </div>

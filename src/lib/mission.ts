@@ -51,7 +51,7 @@ export interface TimelineItem {
 
 export const FORM_FIELDS = [
   { label: "Full name", value: "Ashraf Rahman" },
-  { label: "Email", value: "ashraf@relayo.dev" },
+  { label: "Email", value: "ashraf@hackentry.dev" },
   { label: "Experience", value: "4 yrs · full-stack + AI" },
   { label: "Primary track", value: "AI agents" },
 ];
@@ -232,14 +232,14 @@ export const RUN: TimelineEntry[] = [
     label: "Compiling mission report",
     reasoning: "4 applied · 2 skipped · writing calendar invites",
     dwell: 1500,
-    page: { kind: "report", url: "relayo.local/missions/47/report" },
+    page: { kind: "report", url: "hackentry.local/missions/47/report" },
   },
   {
     kind: "verify",
     label: "Mission complete",
     reasoning: "report.pdf + 4 calendar invites saved",
     dwell: 1500,
-    page: { kind: "report", url: "relayo.local/missions/47/report" },
+    page: { kind: "report", url: "hackentry.local/missions/47/report" },
   },
 ];
 

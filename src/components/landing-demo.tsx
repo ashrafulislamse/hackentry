@@ -7,7 +7,7 @@ import { Check } from "lucide-react";
    on the landing page. Pure CSS/JS animation — no API needed. */
 
 const FIELDS = ["Full name", "Email", "Primary track"];
-const VALUES = ["Ashraf Rahman", "ashraf@relayo.dev", "AI agents"];
+const VALUES = ["Ashraf Rahman", "ashraf@hackentry.dev", "AI agents"];
 
 export function LandingDemo() {
   /* 0 empty · 1–3 filling · 4 submitting · 5 done · 6 reset */
@@ -86,7 +86,7 @@ export function LandingDemo() {
       <div className="mt-3 flex items-center gap-2 px-1">
         <span className="size-1.5 rounded-full bg-accent animate-pulse-dot" />
         <span className="font-mono text-[11px] italic text-ink-3">
-          live — relayo/hackathon-hunter · run #47
+          live — hackentry/hackathon-hunter · run #47
         </span>
       </div>
     </div>

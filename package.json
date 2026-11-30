@@ -1,5 +1,5 @@
 {
-  "name": "relayo",
+  "name": "hackentry",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "preview": "npm run build && wrangler pages dev --persist-to .data",
+    "check:api": "node scripts/check-coasty.mjs",
+    "check:local": "node scripts/smoke-test.mjs",
     "deploy": "npm run build && wrangler pages deploy --project-name relayo --branch main"
   },
   "dependencies": {
