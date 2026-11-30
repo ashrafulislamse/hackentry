@@ -79,3 +79,40 @@ For each: open the page → confirm eligibility → click "Join hackathon" → i
 STEP 4 — FINAL ANSWER: which hackathons you registered for, which you skipped and why, anything needing manual follow-up.
 
 RULES: Stop after exactly {max_hackathons}. Clear fields before typing. Wait for slow pages. Never click a final Submit button yourself — the pause protocol covers it. If a page shows a 'Verify you are human' checkbox or similar Cloudflare check, click the checkbox once and wait up to 15 seconds for the page to load. Never repeat the password in any output."""
+
+
+def build_priorauth_task(ehr_url: str, portal_url: str, patient_name: str = "the patient") -> str:
+    """PortalSentry prior-authorization mission — mirrors the Coasty master prompt
+    (src/lib/coasty.ts buildMasterPrompt) but addressed to a browser-use agent."""
+    return f"""You are PortalSentry's computer-use agent. You operate a real Chromium browser.
+
+MISSION: Complete a prior-authorization workflow for {patient_name} — read the patient record from the EHR, fill the payer portal's prior-auth form, and submit it AFTER a human approves.
+
+STEP 1 — READ THE EHR:
+- Open {ehr_url}
+- Read every detail: patient name, date of birth, sex, member ID, diagnosis code (ICD-10), procedure code (CPT), provider, facility, service date, and the medical-necessity notes.
+
+STEP 2 — FILL THE PRIOR-AUTH FORM:
+- Open {portal_url}
+- Fill EVERY visible form field using the values you read from the EHR. The portal is deliberately hostile and will fight back mid-task:
+  * The Submit button may move — find it again by reading its visible label.
+  * Field labels may change ("Member ID" may become "Subscriber Number") — match by meaning, then type the correct value.
+  * A "Session Timeout" modal may appear — click "Continue session".
+  * The Service Date field may collapse behind an accordion — expand it and fill it.
+  * Dropdown options may be shuffled — select by visible text, never by position.
+  * A validation hint may reject a value — read the hint, reformat the value, retype it.
+- Fill all fields. Do NOT click the final Submit button.
+
+STEP 3 — PAUSE PROTOCOL (MANDATORY):
+When every field is filled and the ONLY remaining action is the final Submit, start your thinking with the exact phrase 'await human approval' followed by a short note (e.g. "await human approval — form complete, Submit ready"). Do NOT click Submit yourself. The runner will pause you; a human reviews the form and resumes you.
+
+STEP 4 — AFTER THE HUMAN RESUMES YOU:
+- Click the final Submit button.
+- Wait for the confirmation page and read the authorization reference number (format AC-…).
+- FINAL ANSWER: one line ending with exactly: "Reference number captured: <the reference>" (e.g. "Reference number captured: AC-1234-5678"). If submission failed, end with "Reference number captured: NONE".
+
+RULES: Never invent patient data — use only what the EHR showed. Clear fields before typing. Wait for slow pages. Never skip the pause protocol.
+
+IMPORTANT — CLEAN SLATE: The browser may open on a leftover page from a previous mission. Ignore everything it shows; it is stale and means nothing. Your first real action must be navigating to the EHR URL above, and every value you report must be read from a page you loaded in THIS session.
+
+IMPORTANT — NO SHORTCUTS: Finishing (Done) is forbidden until the payer portal's confirmation page — with the authorization reference number visibly on it — is the current page, as the result of a Submit click YOU made in THIS session. Merely describing or planning the workflow is not doing it. If you have not navigated, read, filled fields, paused for human approval, and submitted, you are NOT done — keep working instead of calling Done."""

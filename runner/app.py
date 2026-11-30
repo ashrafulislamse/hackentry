@@ -1,4 +1,8 @@
-"""HackEntry Agent Runner — browser-use 0.13.x behind the Coasty-shaped API.
+"""Agent Runner — browser-use 0.13.x behind the Coasty-shaped API.
+
+Serves two products from one container:
+  - HackEntry (modes: discover | apply)
+  - PortalSentry (mode: priorauth — EHR → payer portal → human approval → submit)
 
 State (in-memory; a restarted container loses run history — missions are
 short-lived by design, like Coasty VMs):
@@ -28,7 +32,7 @@ from typing import Any
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from agent_prompt import build_task
+from agent_prompt import build_priorauth_task, build_task
 from browser_use import Agent
 from browser_use.browser import BrowserSession
 from browser_use.browser.profile import BrowserProfile, ProxySettings
@@ -85,11 +89,18 @@ def make_llm():
     if os.environ.get("GEMINI_API_KEY"):
         return ChatGoogle(model=os.environ.get("AGENT_MODEL", "gemini-3.5-flash-lite"))
     if os.environ.get("FIREWORKS_API_KEY") or os.environ.get("FIREWORKS_AI_API_KEY"):
-        # Fireworks serverless, e.g. GLM 5.3 Flash (multimodal + function calling)
+        # Fireworks serverless, e.g. GLM 5.3 Flash (multimodal + function calling).
+        # max_tokens must headroom the agent's structured JSON — the default
+        # 4096 truncates it mid-string on heavy portal DOMs (reasoning tokens
+        # share the same cap), and browser-use then burns its retry budget on
+        # unparseable output until it kills the run. 8192 bounds GLM's
+        # thinking while leaving room for the JSON; llm_timeout=180 gives
+        # slow generations room without hanging the run forever.
         return ChatLiteLLM(
             model=os.environ.get(
                 "AGENT_MODEL", "fireworks_ai/accounts/fireworks/models/glm-5p3-flash"
-            )
+            ),
+            max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "8192")),
         )
     if os.environ.get("OPENAI_API_KEY"):
         return ChatLiteLLM(model=os.environ.get("AGENT_MODEL", "gpt-4o-mini"))
@@ -144,6 +155,34 @@ async def get_session() -> BrowserSession:
         session = BrowserSession(browser_profile=profile)
         await session.start()
     return session
+
+
+async def reset_browser() -> None:
+    """Clear stale state before a new run in the kept-alive browser.
+
+    The session persists across runs (keep_alive=True + a shared chrome
+    profile), so the next agent's first observation would otherwise be
+    whatever page the previous run left open. That bit us for real: a run
+    ended on the portal confirmation page and the very next run 'succeeded'
+    in one step by reading the leftover reference number off it. Close every
+    extra tab and park the remaining one on about:blank.
+    """
+    try:
+        s = await get_session()
+        pages = await s.get_pages()
+        for page in pages[1:]:
+            try:
+                await s.close_page(page)
+            except Exception:
+                log.exception("tab close failed during reset (continuing)")
+        pages = await s.get_pages()
+        if pages:
+            try:
+                await pages[0].goto("about:blank")
+            except Exception:
+                log.exception("parking tab on about:blank failed (continuing)")
+    except Exception:
+        log.exception("browser reset failed (continuing with existing state)")
 
 
 def active_count() -> int:
@@ -287,6 +326,7 @@ async def agent_main(run_id: str, task_text: str, sensitive: dict | None) -> Non
             max_steps=MAX_STEPS,
             sensitive_data=sensitive,
             register_new_step_callback=on_step,
+            llm_timeout=180,
         )
         history = await agent.run()
         ok = history.is_done()
@@ -467,18 +507,22 @@ async def start_run(request: Request, x_runner_key: str | None = Header(None)):
     if active_count() >= MAX_CONCURRENT:
         raise HTTPException(429, "runner busy — try again later")
     body = await request.json()
-    mode = "apply" if body.get("mode") == "apply" else "discover"
+    mode = "apply" if body.get("mode") == "apply" else (
+        "priorauth" if body.get("mode") == "priorauth" else "discover")
     if mode == "apply" and (not body.get("devpostEmail") or not body.get("devpostPassword")):
         raise HTTPException(400, "apply mode requires devpostEmail and devpostPassword")
+    if mode == "priorauth" and (not body.get("ehrUrl") or not body.get("portalUrl")):
+        raise HTTPException(400, "priorauth mode requires ehrUrl and portalUrl")
 
     run_id = uuid.uuid4().hex
     max_hackathons = int(body.get("maxHackathons") or 2)
 
     runs[run_id] = {
         "status": "queued", "mode": mode, "steps": 0,
-        "timeline": [{"step": 0, "label": "Starting Chromium on the runner" if mode == "apply"
+        "timeline": [{"step": 0, "label": "Starting browser-use agent for the prior-auth mission" if mode == "priorauth"
+                      else "Starting Chromium on the runner" if mode == "apply"
                       else "Starting discover mission on the runner",
-                      "reasoning": "browser-use agent on self-hosted VPS" if mode == "apply"
+                      "reasoning": "browser-use agent on self-hosted VPS" if mode in ("apply", "priorauth")
                       else "Devpost API + LLM eligibility scoring"}],
         "screenshot_b64": None, "result": None, "error": None,
         "awaiting_human": False, "awaiting_human_reason": None,
@@ -491,6 +535,15 @@ async def start_run(request: Request, x_runner_key: str | None = Header(None)):
         runs[run_id]["task"] = asyncio.create_task(
             discover_main(run_id, body.get("preferences") or [], max_hackathons)
         )
+    elif mode == "priorauth":
+        # PortalSentry prior-auth mission: the agent reads the EHR, fills the
+        # payer portal, pauses for human approval, then submits. No secrets —
+        # every value it types is read from the EHR page itself.
+        await reset_browser()
+        task_text = build_priorauth_task(
+            body["ehrUrl"], body["portalUrl"], body.get("patientName") or "the patient"
+        )
+        runs[run_id]["task"] = asyncio.create_task(agent_main(run_id, task_text, None))
     else:
         task_text = build_task(
             mode,
@@ -502,6 +555,7 @@ async def start_run(request: Request, x_runner_key: str | None = Header(None)):
             resume_url=body.get("resumeUrl"),
         )
         sensitive = {"https://devpost.com": {"x_user": body["devpostEmail"], "x_pass": body["devpostPassword"]}}
+        await reset_browser()
         runs[run_id]["task"] = asyncio.create_task(agent_main(run_id, task_text, sensitive))
 
     runs[run_id]["status"] = "running"
