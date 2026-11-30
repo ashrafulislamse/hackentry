@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://relayo-d7r.pages.dev">
+  <a href="https://hackentry.pages.dev">
     <img src="https://img.shields.io/badge/🔗_Live_Demo-View%20Site-C9A961?style=for-the-badge" alt="Live Demo" />
   </a>
   <a href="LICENSE">
@@ -59,11 +59,15 @@ You get a live mission-control view: the real browser screenshot and the agent's
 
 ## Live Demo
 
-**[https://relayo-d7r.pages.dev](https://relayo-d7r.pages.dev)**
+**[https://hackentry.pages.dev](https://hackentry.pages.dev)**
+
+https://github.com/user-attachments/assets/a7ef71fe-4d50-43f5-bb47-9c7c97e4cd1b
+
+*First live demo — the agent working inside a real browser, recorded when the project was still called Relayo.*
 
 Open the demo, click **Deploy Hackathon Hunter**, and watch the agent work inside a real browser on the runner.
 
-> The Pages project keeps its historical name `relayo`; the product is HackEntry.
+> Started as `relayo-d7r.pages.dev`; now lives at **hackentry.pages.dev**.
 
 ---
 
@@ -222,7 +226,7 @@ npm run deploy
 This builds a static export and deploys it to Cloudflare Pages. The first deploy will ask you to create the Pages project.
 
 Required Cloudflare resources:
-- Pages project named `relayo`
+- Pages project named `hackentry` (`npm run deploy` handles the name)
 - D1 database bound as `DB` (`wrangler d1 execute relayo-db --remote --file schema.sql`)
 - R2 bucket bound as `RESUMES` (only needed for resume uploads in Apply mode)
 

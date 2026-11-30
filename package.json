@@ -10,7 +10,7 @@
     "preview": "npm run build && wrangler pages dev --persist-to .data",
     "check:api": "node scripts/check-coasty.mjs",
     "check:local": "node scripts/smoke-test.mjs",
-    "deploy": "npm run build && wrangler pages deploy --project-name relayo --branch main"
+    "deploy": "npm run build && wrangler pages deploy --project-name hackentry --branch main"
   },
   "dependencies": {
     "framer-motion": "^12.43.0",
