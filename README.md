@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hackentry.pages.dev">
+  <a href="https://hackentry.ashrafulislam.dev">
     <img src="https://img.shields.io/badge/🔗_Live_Demo-View%20Site-C9A961?style=for-the-badge" alt="Live Demo" />
   </a>
   <a href="LICENSE">
@@ -59,7 +59,7 @@ You get a live mission-control view: the real browser screenshot and the agent's
 
 ## Live Demo
 
-**[https://hackentry.pages.dev](https://hackentry.pages.dev)**
+**[https://hackentry.ashrafulislam.dev](https://hackentry.ashrafulislam.dev)**
 
 https://github.com/user-attachments/assets/e6bbedc3-5033-4c72-8577-ffa7397a7842
 
@@ -67,7 +67,7 @@ https://github.com/user-attachments/assets/e6bbedc3-5033-4c72-8577-ffa7397a7842
 
 Open the demo, click **Deploy Hackathon Hunter**, and watch the agent work inside a real browser on the runner.
 
-> Started as `relayo-d7r.pages.dev`; now lives at **hackentry.pages.dev**.
+> Started as `relayo-d7r.pages.dev`, then moved to `hackentry.pages.dev`; now lives at **hackentry.ashrafulislam.dev**.
 
 ---
 
