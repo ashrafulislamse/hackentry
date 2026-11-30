@@ -1,5 +1,4 @@
 import { createRun, getMachine, provisionMachine } from "../../../src/lib/coasty";
-import { runnerStart, runnerUrl } from "../../../src/lib/runner";
 import { Env, getResumeById } from "../../lib/db";
 
 function jsonResponse(body: unknown, status = 200) {
@@ -22,7 +21,7 @@ function buildTask(
   },
 ): string {
   if (mode === "discover") {
-    return `You are the Hackathon Hunter, an AI employee for HackEntry. You operate a real browser on a Linux desktop.
+    return `You are the Hackathon Hunter, an AI employee for Relayo. You operate a real browser on a Linux desktop.
 
 MISSION: Discover and analyze AI hackathons on Devpost. Produce a detailed eligibility report with direct links.
 
@@ -73,7 +72,7 @@ IMPORTANT RULES:
 - Take your time reading eligibility — this is the most important part.`;
   }
 
-  return `You are the Hackathon Hunter, an AI employee for HackEntry. You operate a real browser on a Linux desktop.
+  return `You are the Hackathon Hunter, an AI employee for Relayo. You operate a real browser on a Linux desktop.
 
 MISSION: Log into Devpost, find AI hackathons, and register for them with human approval.
 
@@ -201,33 +200,6 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     }
   }
 
-  // Self-hosted runner takes priority when configured; Coasty stays as fallback.
-  const runnerKey = (env as Record<string, string | undefined>).RUNNER_KEY;
-  if (runnerUrl()) {
-    if (runnerKey && String(runnerKey).startsWith("change-me")) {
-      return jsonResponse({ error: "RUNNER_KEY still set to the default — set a real key" }, 500);
-    }
-    try {
-      const out = await runnerStart(runnerKey, {
-        mode,
-        devpostEmail: body.devpostEmail,
-        devpostPassword: body.devpostPassword,
-        preferences: body.preferences,
-        maxHackathons: maxHackathons,
-        name: body.name,
-        github: body.github,
-        portfolio: body.portfolio,
-        resumeUrl: resumeUrl,
-      });
-      return jsonResponse({ ...out, machineId: `runner:${out.runId}` }, 200);
-    } catch (e) {
-      return jsonResponse(
-        { error: e instanceof Error ? e.message : "runner unreachable" },
-        502,
-      );
-    }
-  }
-
   const task = buildTask(mode, body, { maxHackathons, prefs, applicantName, github, portfolio, resumeUrl });
 
   // If a machineId is supplied, we're continuing an earlier provision request.
@@ -248,6 +220,6 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
   // Fresh request: provision a machine and return immediately. The client will
   // poll us with the machineId until the VM is ready.
-  const machine = await provisionMachine("hackentry-hackathon-hunter");
+  const machine = await provisionMachine("relayo-hackathon-hunter");
   return jsonResponse({ machineId: machine.id, status: "provisioning", mode }, 202);
 };

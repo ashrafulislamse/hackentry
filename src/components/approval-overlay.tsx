@@ -3,13 +3,13 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Lock, TriangleAlert } from "lucide-react";
 
-/* The human-in-the-loop moment. Maps to the runner's "awaiting_human" status:
+/* The human-in-the-loop moment. Maps to Coasty's "awaiting_human" status:
    the run reports status "awaiting_human", the UI raises this overlay,
    and onResume() calls POST /api/coasty/resume/[runId] to continue.
 
-   This is NOT a fake CAPTCHA animation. It only appears when the agent
-   actually pauses and requests human help. The agent is frozen
-   on the runner until the user clicks resume. */
+   This is NOT a fake CAPTCHA animation. It only appears when the Coasty
+   agent actually pauses and requests human help. The agent is frozen
+   on the VM until the user clicks resume. */
 
 export function ApprovalOverlay({
   onResume,
@@ -79,7 +79,7 @@ export function ApprovalOverlay({
         </button>
 
         <p className="text-center font-mono text-[10px] text-ink-3">
-          the agent is frozen on the runner until you resume — nothing will be typed while you review
+          the agent is frozen on the VM until you resume — nothing will be typed while you review
         </p>
       </motion.div>
     </motion.div>

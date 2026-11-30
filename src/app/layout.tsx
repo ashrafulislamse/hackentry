@@ -23,9 +23,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HackEntry — Delegate your digital work",
+  title: "Relayo — Delegate your digital work",
   description:
-    "HackEntry hires AI employees that do real computer work — searching, reading, filling, filing. Self-hosted, human-approved.",
+    "Relayo hires AI employees that do real computer work — searching, reading, filling, filing. Built on Coasty.",
   icons: {
     icon: "/favicon.svg",
   },

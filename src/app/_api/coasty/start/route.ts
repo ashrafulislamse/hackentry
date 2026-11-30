@@ -19,7 +19,7 @@ function buildTask(
   },
 ): string {
   if (mode === "discover") {
-    return `You are the Hackathon Hunter, an AI employee for HackEntry. You operate a real browser on a Linux desktop.
+    return `You are the Hackathon Hunter, an AI employee for Relayo. You operate a real browser on a Linux desktop.
 
 MISSION: Discover and analyze AI hackathons on Devpost. Produce a detailed eligibility report with direct links.
 
@@ -70,7 +70,7 @@ IMPORTANT RULES:
 - Take your time reading eligibility — this is the most important part.`;
   }
 
-  return `You are the Hackathon Hunter, an AI employee for HackEntry. You operate a real browser on a Linux desktop.
+  return `You are the Hackathon Hunter, an AI employee for Relayo. You operate a real browser on a Linux desktop.
 
 MISSION: Log into Devpost, find AI hackathons, and register for them with human approval.
 
@@ -264,7 +264,7 @@ export async function POST(req: Request) {
 
   // Fresh request: provision a machine and return immediately. The client
   // will poll us with the machineId until the VM is ready.
-  const machine = await provisionMachine("hackentry-hackathon-hunter");
+  const machine = await provisionMachine("relayo-hackathon-hunter");
   return NextResponse.json(
     { machineId: machine.id, status: "provisioning", mode },
     { status: 202 },

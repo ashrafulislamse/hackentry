@@ -16,7 +16,7 @@ function extractUrlFromLabel(label?: string): string | null {
   return match ? match[0] : null;
 }
 
-/* Real browser pane — shows the actual runner browser screenshot.
+/* Real browser pane — shows the actual Coasty VM screenshot.
    Polls /api/coasty/screenshot/[runId] every 2s and swaps the image.
    When the agent is paused (awaiting_human), the screenshot freezes.
 
@@ -47,7 +47,7 @@ export function RealBrowserPane({
 
   const urlFromAction = extractUrlFromAction(action);
   const urlFromLabel = extractUrlFromLabel(action);
-  const currentUrl = urlFromAction || urlFromLabel || (runId ? `runner/runs/${runId.slice(0, 8)}` : "waiting for agent…");
+  const currentUrl = urlFromAction || urlFromLabel || (runId ? `coasty.ai/v1/runs/${runId.slice(0, 8)}` : "waiting for vm…");
 
   // Auto-refresh screenshot every 2s while live and not paused
   useEffect(() => {
@@ -148,7 +148,7 @@ export function RealBrowserPane({
           <motion.img
             key={displayedSrc.slice(0, 50)}
             src={displayedSrc}
-            alt="Agent browser screenshot"
+            alt="Coasty VM screenshot"
             initial={{ opacity: 0.3 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
@@ -158,7 +158,7 @@ export function RealBrowserPane({
           <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
             <span className="size-8 rounded-full border-2 border-accent border-t-transparent animate-spin-slow" />
             <span className="font-mono text-[11px] text-ink-3">
-              {runId ? "waiting for first screenshot…" : "starting browser on the runner…"}
+              {runId ? "waiting for first screenshot…" : "provisioning linux desktop…"}
             </span>
             <span className="font-mono text-[10px] text-ink-3/70">
               (~30s boot · the agent starts automatically)

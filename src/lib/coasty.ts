@@ -25,10 +25,10 @@ async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs = COAS
 
 /* ── Machines ── */
 
-export async function provisionMachine(displayName = "hackentry-hackathon-hunter") {
+export async function provisionMachine(displayName = "relayo-hackathon-hunter") {
   const res = await fetchWithTimeout(`${COASTY_BASE}/machines`, {
     method: "POST",
-    headers: { ...headers(), "Idempotency-Key": `hackentry-${Date.now()}` },
+    headers: { ...headers(), "Idempotency-Key": `relayo-${Date.now()}` },
     body: JSON.stringify({
       display_name: displayName,
       os_type: "linux",
@@ -68,7 +68,7 @@ export async function destroyMachine(machineId: string) {
 
 /* ── Runs (autonomous agent on a machine) ── */
 
-export const HACKATHON_HUNTER_TASK = `You are the Hackathon Hunter, an AI employee for HackEntry. Your mission:
+export const HACKATHON_HUNTER_TASK = `You are the Hackathon Hunter, an AI employee for Relayo. Your mission:
 
 1. Open a browser and navigate to https://devpost.com/hackathons
 2. In the search bar, type "AI" and press Enter
@@ -77,7 +77,7 @@ export const HACKATHON_HUNTER_TASK = `You are the Hackathon Hunter, an AI employ
 5. Fill in the form fields:
    - custname: Ashraf Rahman
    - custtel: 555-123-4567
-   - custemail: ashraf@hackentry.dev
+   - custemail: ashraf@relayo.dev
    - delivery: 12:00
    - comments: AI agents track
 6. Before clicking the Submit button, STOP and request human approval. Do NOT submit until a human approves.
@@ -93,7 +93,7 @@ Important rules:
 export async function createRun(machineId: string, task: string) {
   const res = await fetchWithTimeout(`${COASTY_BASE}/runs`, {
     method: "POST",
-    headers: { ...headers(), "Idempotency-Key": `hackentry-run-${Date.now()}` },
+    headers: { ...headers(), "Idempotency-Key": `relayo-run-${Date.now()}` },
     body: JSON.stringify({
       machine_id: machineId,
       task,

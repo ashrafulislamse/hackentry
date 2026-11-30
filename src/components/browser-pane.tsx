@@ -213,7 +213,7 @@ function DoneView({ page }: { page: Extract<FakePage, { kind: "done" }> }) {
         </div>
       </div>
       <div className="rounded-card border border-line bg-surface-1 px-3 py-2 font-mono text-[10.5px] text-ink-2">
-        confirmation email sent to ashraf@hackentry.dev
+        confirmation email sent to ashraf@relayo.dev
       </div>
     </div>
   );
