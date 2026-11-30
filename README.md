@@ -61,7 +61,7 @@ You get a live mission-control view: the real browser screenshot and the agent's
 
 **[https://hackentry.pages.dev](https://hackentry.pages.dev)**
 
-https://github.com/user-attachments/assets/a7ef71fe-4d50-43f5-bb47-9c7c97e4cd1b
+https://github.com/user-attachments/assets/e6bbedc3-5033-4c72-8577-ffa7397a7842
 
 *First live demo — the agent working inside a real browser, recorded when the project was still called Relayo.*
 
